@@ -6,10 +6,10 @@ from datetime import datetime, timezone
 SITE_URL: str = "https://live-rate-tools.pages.dev"
 
 # ==================================================
-# PASTE YOUR VERIFICATION TAG & AD SCRIPTS ONCE BELOW
+# VERIFICATION TAG & AD SCRIPTS
 # ==================================================
 AD_HEAD: str = """
-<!-- Paste Google Search Console <meta> tag + Social Bar / In-Page Push script here -->
+<meta name="google-site-verification" content="LDsBDEUrtgOHJ5PER6CoW6jA1LrIRVb2kMe1mJCVXMo" />
 """
 
 AD_TOP: str = """
