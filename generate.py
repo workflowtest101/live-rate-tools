@@ -1,43 +1,60 @@
-import os
 import json
+import os
 import urllib.request
 from datetime import datetime, timezone
 
+SITE_URL: str = "https://live-rate-tools.pages.dev"
+
 # ==================================================
-# PASTE YOUR AD SCRIPTS ONCE BELOW (APPLIES EVERYWHERE)
+# PASTE YOUR VERIFICATION TAG & AD SCRIPTS ONCE BELOW
 # ==================================================
-AD_HEAD = """
-<!-- Paste <head> verification meta tags or Social Bar / In-Page Push script here -->
+AD_HEAD: str = """
+<!-- Paste Google Search Console <meta> tag + Social Bar / In-Page Push script here -->
 """
 
-AD_TOP = """
+AD_TOP: str = """
 <!-- Paste top Banner / Native ad script here -->
 """
 
-AD_BOTTOM = """
+AD_BOTTOM: str = """
 <!-- Paste bottom Banner / Native ad script here -->
 """
 # ==================================================
 
-os.makedirs("dist", exist_ok=True)
-
-CURRENCIES = {
-    "EUR": "Euro", "USD": "US Dollar", "GBP": "British Pound",
-    "JPY": "Japanese Yen", "CHF": "Swiss Franc", "CAD": "Canadian Dollar",
-    "AUD": "Australian Dollar", "SEK": "Swedish Krona", "NOK": "Norwegian Krone",
-    "PLN": "Polish Zloty", "TRY": "Turkish Lira", "CNY": "Chinese Yuan"
+CURRENCIES: dict[str, str] = {
+    "EUR": "Euro",
+    "USD": "US Dollar",
+    "GBP": "British Pound",
+    "JPY": "Japanese Yen",
+    "CHF": "Swiss Franc",
+    "CAD": "Canadian Dollar",
+    "AUD": "Australian Dollar",
+    "NZD": "New Zealand Dollar",
+    "SEK": "Swedish Krona",
+    "NOK": "Norwegian Krone",
+    "DKK": "Danish Krone",
+    "PLN": "Polish Zloty",
+    "CZK": "Czech Koruna",
+    "HUF": "Hungarian Forint",
+    "RON": "Romanian Leu",
+    "TRY": "Turkish Lira",
+    "CNY": "Chinese Yuan",
+    "HKD": "Hong Kong Dollar",
+    "SGD": "Singapore Dollar",
+    "KRW": "South Korean Won",
+    "INR": "Indian Rupee",
+    "IDR": "Indonesian Rupiah",
+    "MYR": "Malaysian Ringgit",
+    "THB": "Thai Baht",
+    "PHP": "Philippine Peso",
+    "MXN": "Mexican Peso",
+    "BRL": "Brazilian Real",
+    "ZAR": "South African Rand",
+    "ILS": "Israeli New Shekel",
+    "ISK": "Icelandic Krona",
 }
 
-url = "https://api.frankfurter.dev/v1/latest?base=EUR"
-req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-with urllib.request.urlopen(req, timeout=15) as resp:
-    data = json.loads(resp.read().decode("utf-8"))
-
-eur_rates = data["rates"]
-eur_rates["EUR"] = 1.0
-rate_date = data.get("date", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
-
-STYLE = """
+STYLE: str = """
 <style>
   body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #f8fafc; }
   .card { background: #1e293b; padding: 1.5rem; border-radius: 12px; margin: 1rem 0; }
@@ -50,29 +67,50 @@ STYLE = """
 </style>
 """
 
-links = []
-urls = []
 
-for base in CURRENCIES:
-    if base not in eur_rates:
-        continue
-    for quote in CURRENCIES:
-        if base == quote or quote not in eur_rates:
+def fetch_rates() -> tuple[dict[str, float], str]:
+    url = "https://api.frankfurter.dev/v1/latest?base=EUR"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    rates: dict[str, float] = {k: float(v) for k, v in data["rates"].items()}
+    rates["EUR"] = 1.0
+    rate_date: str = data.get("date", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    return rates, rate_date
+
+
+def build_site() -> None:
+    os.makedirs("dist", exist_ok=True)
+    eur_rates, rate_date = fetch_rates()
+
+    links: list[str] = []
+    urls: list[str] = []
+
+    for base, base_name in CURRENCIES.items():
+        if base not in eur_rates:
             continue
-        rate = round(eur_rates[quote] / eur_rates[base], 6)
-        slug = f"{base.lower()}-to-{quote.lower()}.html"
-        title = f"{base} to {quote} Converter ({CURRENCIES[base]} to {CURRENCIES[quote]})"
-        rows = "".join(
-            f"<tr><td>{amt} {base}</td><td>{round(amt * rate, 4)} {quote}</td></tr>"
-            for amt in [1, 5, 10, 50, 100, 500, 1000]
-        )
-        page_html = f"""<!DOCTYPE html>
+        for quote, quote_name in CURRENCIES.items():
+            if base == quote or quote not in eur_rates:
+                continue
+
+            rate = round(eur_rates[quote] / eur_rates[base], 6)
+            slug = f"{base.lower()}-to-{quote.lower()}.html"
+            title = f"{base} to {quote} Converter ({base_name} to {quote_name})"
+
+            rows = "".join(
+                f"<tr><td>{amt} {base}</td><td>{round(amt * rate, 4)} {quote}</td></tr>"
+                for amt in (1, 5, 10, 50, 100, 500, 1000)
+            )
+
+            page_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} - Live Rate</title>
-  <meta name="description" content="Convert {CURRENCIES[base]} ({base}) to {CURRENCIES[quote]} ({quote}). 1 {base} = {rate} {quote} as of {rate_date}.">
+  <meta name="description" content="Convert {base_name} ({base}) to {quote_name} ({quote}). 1 {base} = {rate} {quote} as of {rate_date}.">
+  <link rel="canonical" href="{SITE_URL}/{slug}">
   {STYLE}
   {AD_HEAD}
 </head>
@@ -92,17 +130,21 @@ for base in CURRENCIES:
   <div class="ad-slot">{AD_BOTTOM}</div>
 </body>
 </html>"""
-        with open(f"dist/{slug}", "w", encoding="utf-8") as f:
-            f.write(page_html)
-        links.append(f'<a href="{slug}">{base} &rarr; {quote}</a>')
-        urls.append(slug)
 
-index_html = f"""<!DOCTYPE html>
+            with open(f"dist/{slug}", "w", encoding="utf-8") as f:
+                f.write(page_html)
+
+            links.append(f'<a href="{slug}">{base} &rarr; {quote}</a>')
+            urls.append(slug)
+
+    index_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Live Currency &amp; Rate Converters</title>
+  <meta name="description" content="Auto-updated live currency exchange rate converters for {len(urls)} currency pairs.">
+  <link rel="canonical" href="{SITE_URL}/">
   {STYLE}
   {AD_HEAD}
 </head>
@@ -115,13 +157,26 @@ index_html = f"""<!DOCTYPE html>
 </body>
 </html>"""
 
-with open("dist/index.html", "w", encoding="utf-8") as f:
-    f.write(index_html)
+    with open("dist/index.html", "w", encoding="utf-8") as f:
+        f.write(index_html)
 
-sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-for u in ["index.html"] + urls:
-    sitemap += f"  <url><loc>/{u}</loc><lastmod>{rate_date}</lastmod></url>\n"
-sitemap += "</urlset>"
+    sitemap_lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for u in [""] + urls:
+        sitemap_lines.append(
+            f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{rate_date}</lastmod></url>"
+        )
+    sitemap_lines.append("</urlset>")
 
-with open("dist/sitemap.xml", "w", encoding="utf-8") as f:
-    f.write(sitemap)
+    with open("dist/sitemap.xml", "w", encoding="utf-8") as f:
+        f.write("\n".join(sitemap_lines))
+
+    robots_txt = f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n"
+    with open("dist/robots.txt", "w", encoding="utf-8") as f:
+        f.write(robots_txt)
+
+
+if __name__ == "__main__":
+    build_site()
