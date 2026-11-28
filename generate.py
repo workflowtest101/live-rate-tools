@@ -6,10 +6,11 @@ from datetime import datetime, timezone
 SITE_URL: str = "https://live-rate-tools.pages.dev"
 
 # ==================================================
-# VERIFICATION TAG & AD SCRIPTS
+# VERIFICATION TAGS & AD SCRIPTS
 # ==================================================
 AD_HEAD: str = """
 <meta name="google-site-verification" content="LDsBDEUrtgOHJ5PER6CoW6jA1LrIRVb2kMe1mJCVXMo" />
+<meta name="monetag" content="69f43f11c8c5ab5c538daccf83f881c7">
 """
 
 AD_TOP: str = """
