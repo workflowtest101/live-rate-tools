@@ -6,20 +6,18 @@ from datetime import datetime, timezone
 SITE_URL: str = "https://live-rate-tools.pages.dev"
 
 # ==================================================
-# VERIFICATION TAGS & AD SCRIPTS
+# VERIFICATION TAGS & MONETAG AD SCRIPTS
 # ==================================================
 AD_HEAD: str = """
 <meta name="google-site-verification" content="LDsBDEUrtgOHJ5PER6CoW6jA1LrIRVb2kMe1mJCVXMo" />
 <meta name="monetag" content="69f43f11c8c5ab5c538daccf83f881c7">
+<script>(function(s){s.dataset.zone='12373438',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>(function(s){s.dataset.zone='12373444',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 """
 
-AD_TOP: str = """
-<!-- Paste top Banner / Native ad script here -->
-"""
+AD_TOP: str = ""
 
-AD_BOTTOM: str = """
-<!-- Paste bottom Banner / Native ad script here -->
-"""
+AD_BOTTOM: str = ""
 # ==================================================
 
 CURRENCIES: dict[str, str] = {
