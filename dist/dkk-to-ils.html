@@ -8,27 +8,32 @@
   <link rel="canonical" href="https://live-rate-tools.pages.dev/dkk-to-ils.html">
   
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #f8fafc; }
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem 5.5rem; background: #0f172a; color: #f8fafc; line-height: 1.55; }
   .card { background: #1e293b; padding: 1.5rem; border-radius: 12px; margin: 1rem 0; }
-  .ad-slot { margin: 1rem 0; text-align: center; overflow: hidden; }
   input { width: 100%; padding: 0.75rem; font-size: 1.1rem; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; box-sizing: border-box; }
   table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
   td, th { padding: 0.6rem; border-bottom: 1px solid #334155; text-align: left; }
   a { color: #38bdf8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.6rem; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #334155; font-size: 0.85rem; color: #94a3b8; text-align: center; }
+  .link-btn { background: none; border: none; color: #38bdf8; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+  #cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #475569; padding: 1rem; z-index: 9999; box-shadow: 0 -4px 20px rgba(0,0,0,0.45); display: none; }
+  .cb-inner { max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .cb-text { font-size: 0.88rem; color: #e2e8f0; flex: 1 1 360px; margin: 0; }
+  .cb-actions { display: flex; gap: 0.6rem; flex-shrink: 0; }
+  .cb-btn { padding: 0.55rem 1.1rem; border-radius: 8px; border: 1px solid #475569; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: #0f172a; color: #f8fafc; }
+  .cb-btn:hover { background: #334155; }
 </style>
 
   
 <meta name="google-site-verification" content="LDsBDEUrtgOHJ5PER6CoW6jA1LrIRVb2kMe1mJCVXMo" />
 <meta name="monetag" content="69f43f11c8c5ab5c538daccf83f881c7">
-<script>(function(s){s.dataset.zone='12373438',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-<script>(function(s){s.dataset.zone='12373444',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
 </head>
 <body>
   <p><a href="index.html">&larr; All Converters</a></p>
   <h1>DKK to ILS Converter (Danish Krone to Israeli New Shekel)</h1>
-  <div class="ad-slot"></div>
   <div class="card">
     <p><strong>1 DKK = 0.485181 ILS</strong> (Updated: 2026-11-27)</p>
     <input id="amt" type="number" value="100" oninput="document.getElementById('out').innerText=(this.value*0.485181).toFixed(4)+' ILS'">
@@ -38,6 +43,99 @@
     <h3>Quick Reference Table</h3>
     <table><tr><th>DKK</th><th>ILS</th></tr><tr><td>1 DKK</td><td>0.4852 ILS</td></tr><tr><td>5 DKK</td><td>2.4259 ILS</td></tr><tr><td>10 DKK</td><td>4.8518 ILS</td></tr><tr><td>50 DKK</td><td>24.259 ILS</td></tr><tr><td>100 DKK</td><td>48.5181 ILS</td></tr><tr><td>500 DKK</td><td>242.5905 ILS</td></tr><tr><td>1000 DKK</td><td>485.181 ILS</td></tr></table>
   </div>
-  <div class="ad-slot"></div>
+  
+<footer>
+  <p>Reference exchange rates sourced from the European Central Bank via Frankfurter. Provided for informational purposes only; not financial advice.</p>
+  <p>
+    <a href="index.html">All Converters</a> &middot;
+    <a href="terms.html">Terms &amp; Legal Notice</a> &middot;
+    <a href="privacy.html">Privacy &amp; Cookie Policy</a> &middot;
+    <button type="button" class="link-btn" onclick="openCookieSettings()">Cookie Settings</button>
+  </p>
+</footer>
+
+  
+<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie Consent">
+  <div class="cb-inner">
+    <p class="cb-text">
+      We use third-party advertising cookies (Monetag) to keep this currency tool free. You can accept or reject advertising cookies without affecting converter access. See our <a href="privacy.html">Privacy &amp; Cookie Policy</a>.
+    </p>
+    <div class="cb-actions">
+      <button type="button" class="cb-btn" onclick="setConsent('rejected')">Reject</button>
+      <button type="button" class="cb-btn" onclick="setConsent('accepted')">Accept</button>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  var KEY = 'lrt_cookie_consent_v1';
+  var SIX_MONTHS_MS = 180 * 24 * 60 * 60 * 1000;
+  var wasAccepted = false;
+
+  function loadMonetagAds() {
+    if (window.__monetagLoaded) return;
+    window.__monetagLoaded = true;
+    var zones = [
+      { zone: '12373438', src: 'https://nap5k.com/tag.min.js' },
+      { zone: '12373444', src: 'https://n6wxm.com/vignette.min.js' }
+    ];
+    zones.forEach(function(z) {
+      var s = document.createElement('script');
+      s.dataset.zone = z.zone;
+      s.src = z.src;
+      (document.documentElement || document.body).appendChild(s);
+    });
+  }
+
+  function readConsent() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.status || !parsed.ts) return null;
+      if (Date.now() - parsed.ts > SIX_MONTHS_MS) {
+        localStorage.removeItem(KEY);
+        return null;
+      }
+      return parsed.status;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  window.setConsent = function(choice) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ status: choice, ts: Date.now() }));
+    } catch (e) {}
+    var banner = document.getElementById('cookie-banner');
+    if (banner) banner.style.display = 'none';
+    if (choice === 'accepted') {
+      wasAccepted = true;
+      loadMonetagAds();
+    } else if (wasAccepted) {
+      location.reload();
+    }
+  };
+
+  window.openCookieSettings = function() {
+    var banner = document.getElementById('cookie-banner');
+    if (banner) banner.style.display = 'block';
+  };
+
+  var current = readConsent();
+  if (current === 'accepted') {
+    wasAccepted = true;
+    loadMonetagAds();
+  } else if (current === 'rejected') {
+    // Keep ad scripts blocked
+  } else if (navigator.globalPrivacyControl === true) {
+    window.setConsent('rejected');
+  } else {
+    var banner = document.getElementById('cookie-banner');
+    if (banner) banner.style.display = 'block';
+  }
+})();
+</script>
+
 </body>
 </html>
